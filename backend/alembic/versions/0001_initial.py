@@ -51,7 +51,7 @@ def upgrade():
         sa.Column('title', sa.String(255), nullable=False),
         sa.Column('description', sa.Text),
         sa.Column('total_marks', sa.Integer, nullable=False),
-        pa.Column('due_date', sa.DateTime, nullable=False),
+        sa.Column('due_date', sa.DateTime, nullable=False),
     )
     op.create_table('submissions',
         sa.Column('submission_id', sa.Integer, primary_key=True),

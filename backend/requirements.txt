@@ -7,4 +7,4 @@ passlib[bcrypt]
 python-jose[cryptography]
 python-multipart
 email-validator
-mysqlclient
+# mysqlclient  # Optional: uncomment only if using MySQL instead of SQLite

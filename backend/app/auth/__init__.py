@@ -1,3 +1,4 @@
+from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
@@ -12,14 +13,15 @@ class RegisterUser(BaseModel):
     full_name: str
     email: EmailStr
     password: str
-    role: str  # admin/teacher/student
+    role: Optional[str] = "student"  # Ignored on self-registration; defaults to student
 
 @auth_router.post("/register", response_model=Token)
 def register(user: RegisterUser, db: Session = Depends(get_db)):
     if db.query(User).filter(User.email == user.email).first():
         raise HTTPException(status_code=400, detail="Email already registered")
     hashed = get_password_hash(user.password)
-    db_user = User(full_name=user.full_name, email=user.email, password_hash=hashed, role=user.role)
+    # Prevent unauthorized privilege escalation: self-registered accounts always receive 'student'.
+    db_user = User(full_name=user.full_name, email=user.email, password_hash=hashed, role="student")
     db.add(db_user)
     db.commit()
     db.refresh(db_user)

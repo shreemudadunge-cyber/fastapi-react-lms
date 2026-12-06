@@ -23,6 +23,8 @@ import {
   MessageSquare
 } from 'lucide-react';
 
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 export default function MyCourses() {
   const [user, setUser] = useState(null);
   const [courses, setCourses] = useState([]);
@@ -47,7 +49,7 @@ export default function MyCourses() {
       setLoading(true);
       try {
         // Fetch current user
-        const userRes = await fetch('/api/users/me', {
+        const userRes = await fetch(`${API_BASE}/api/users/me`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (userRes.status === 401) {
@@ -59,7 +61,7 @@ export default function MyCourses() {
         setUser(userData);
 
         // Fetch enrollments / courses
-        const enrollRes = await fetch('/api/users/me/enrollments', {
+        const enrollRes = await fetch(`${API_BASE}/api/users/me/enrollments`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (enrollRes.ok) {
@@ -84,7 +86,7 @@ export default function MyCourses() {
   const handleCreateCourse = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch('/api/courses', {
+      const res = await fetch(`${API_BASE}/api/courses`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -99,7 +101,7 @@ export default function MyCourses() {
         setShowCreateModal(false);
         setNewCourse({ course_code: '', title: '', description: '' });
         // Refresh
-        const enrollRes = await fetch('/api/users/me/enrollments', {
+        const enrollRes = await fetch(`${API_BASE}/api/users/me/enrollments`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const enrollData = await enrollRes.json();
